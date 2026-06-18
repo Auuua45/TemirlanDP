@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои задачи - KomektesKz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tasks.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div class="logo">
+            <img src="image/PFMxhxh0Vuqgu-fLjA1HQ-fotor-bg-remover-2026021025732.png" alt="Logo" class="logo-img">
+            <h2>KomektesKz</h2>
+        </div>
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-link">Главная</a>
+            <a href="mytasks.html" class="nav-link active">Мои задачи</a>
+            <a href="opportunities.html" class="nav-link">Возможности</a>
+            <a href="myapplications.html" class="nav-link">Мои заявки</a>
+        </nav>
+        <div class="user-profile-header">
+            <div class="user-avatar">U</div>
+            <span class="user-name">User</span>
+            <i class="fas fa-chevron-down" style="font-size: 12px; color: #666;"></i>
+        </div>
+
+        <div class="burger-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <main class="tasks-container">
+        <h1>Мои задачи</h1>
+
+        <div class="tasks-filter">
+            <button class="filter-btn active" onclick="switchTab('all')">Все задачи</button>
+            <button class="filter-btn" onclick="switchTab('upcoming')">Предстоящие</button>
+            <button class="filter-btn" onclick="switchTab('completed')">Завершенные</button>
+        </div>
+
+        <div id="list-view" class="tasks-list">
+            <div class="task-card compact">
+                <div class="task-left">
+                    <div class="task-icon purple-bg"><i class="fas fa-paw"></i></div>
+                    <div class="task-info">
+                        <h3>Помощь в приюте для животных</h3>
+                        <p class="org-name">Местный приют животных</p>
+                        <p class="task-date">10/11/2025 10:30</p>
+                    </div>
+                </div>
+                <div class="task-right">
+                    <span class="status-badge scheduled">Запланировано</span>
+                    <button class="btn-view">Посмотреть</button>
+                </div>
+            </div>
+            <div class="task-card compact">
+                <div class="task-left">
+                    <div class="task-icon orange-bg"><i class="fas fa-apple-alt"></i></div>
+                    <div class="task-info">
+                        <h3>Раздача еды в банке пищи</h3>
+                        <p class="org-name">Общественный банк еды</p>
+                        <p class="task-date">4 часа • 24/09/2025</p>
+                    </div>
+                </div>
+                <div class="task-right">
+                    <span class="status-badge completed">Завершено</span>
+                    <button class="btn-view">Посмотреть</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="expanded-view" class="tasks-list hidden">
+            <div class="task-card expanded">
+                <div class="card-header">
+                    <div class="header-left">
+                        <div class="task-icon purple-bg"><i class="fas fa-paw"></i></div>
+                        <div class="header-text">
+                            <h3>Помощь в приюте для животных</h3>
+                            <p class="org-name">Местный приют животных</p>
+                        </div>
+                    </div>
+                    <span class="status-badge scheduled">Запланировано</span>
+                </div>
+                <div class="card-details-grid">
+                    <div class="detail-item">
+                        <span class="label">Дата</span>
+                        <span class="value">10/11/2025</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Время</span>
+                        <span class="value">10:30</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Длительность</span>
+                        <span class="value">3 часа</span>
+                    </div>
+                </div>
+                <div class="card-divider"></div>
+                <div class="card-actions">
+                    <button class="btn-view blue">Посмотреть</button>
+                    <button class="btn-cancel">Отменить</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="completed-view" class="hidden">
+
+            <div class="summary-banner">
+                <h2>Отличная работа!</h2>
+                <p class="highlight">8 Задач завершено</p>
+                <p>Вы пожертвовали 50 часов на благо своего сообщества</p>
+            </div>
+
+            <div class="completed-grid">
+
+                <div class="task-card certificate-card">
+                    <div class="cert-header">
+                        <div class="task-icon blue-bg"><i class="fas fa-apple-alt"></i></div>
+                        <div>
+                            <h3>Раздача еды</h3>
+                            <p class="org-name">Общественный банк еды</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-body">
+                        <p>Завершено: 24/09/2025</p>
+                        <p>4 часа вклад</p>
+                    </div>
+
+                    <div class="cert-actions">
+                        <button class="btn-certificate">Смотреть сертификат</button>
+                        <button class="btn-share">Share</button>
+                    </div>
+                </div>
+
+                <div class="task-card certificate-card">
+                    <div class="cert-header">
+                        <div class="task-icon blue-bg"><i class="fas fa-apple-alt"></i></div>
+                        <div>
+                            <h3>Раздача еды</h3>
+                            <p class="org-name">Общественный банк еды</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-body">
+                        <p>Завершено: 24/09/2025</p>
+                        <p>4 часа вклад</p>
+                    </div>
+
+                    <div class="cert-actions">
+                        <button class="btn-certificate">Смотреть сертификат</button>
+                        <button class="btn-share">Share</button>
+                    </div>
+                </div>
+
+                <div class="task-card certificate-card">
+                    <div class="cert-header">
+                        <div class="task-icon blue-bg"><i class="fas fa-apple-alt"></i></div>
+                        <div>
+                            <h3>Раздача еды</h3>
+                            <p class="org-name">Общественный банк еды</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-body">
+                        <p>Завершено: 24/09/2025</p>
+                        <p>4 часа вклад</p>
+                    </div>
+
+                    <div class="cert-actions">
+                        <button class="btn-certificate">Смотреть сертификат</button>
+                        <button class="btn-share">Share</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function switchTab(tabName) {
+            // 1. Кнопки
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            if (tabName === 'all') buttons[0].classList.add('active');
+            if (tabName === 'upcoming') buttons[1].classList.add('active');
+            if (tabName === 'completed') buttons[2].classList.add('active');
+
+            // 2. Блоки
+            const listView = document.getElementById('list-view');
+            const expandedView = document.getElementById('expanded-view');
+            const completedView = document.getElementById('completed-view');
+
+            // Скрываем всё сначала
+            listView.classList.add('hidden');
+            expandedView.classList.add('hidden');
+            completedView.classList.add('hidden');
+
+            // Показываем нужное
+            if (tabName === 'all') {
+                listView.classList.remove('hidden');
+            } else if (tabName === 'upcoming') {
+                expandedView.classList.remove('hidden');
+            } else if (tabName === 'completed') {
+                completedView.classList.remove('hidden');
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

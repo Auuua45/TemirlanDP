@@ -1,0 +1,257 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявки в волонтеры - KomektesKz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'admin.css' %}">
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="toggle-btn" id="toggleBtn">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <img src="{% static 'image/PFMxhxh0Vuqgu-fLjA1HQ-fotor-bg-remover-2026021025732.png' %}" alt="Logo"
+                        class="logo-img">
+                    <h2 class="logo-text">KomektesKz</h2>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <p class="menu-label">Меню</p>
+                <a href="{% url 'admin_dashboard' %}" class="menu-item">
+                    <i class="fas fa-th-large"></i>
+                    <span class="link-text">Главная</span>
+                </a>
+                <a href="{% url 'admin_clients' %}" class="menu-item">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="link-text">Заявки клиентов</span>
+                    <span class="badge">2</span>
+                </a>
+                <a href="{% url 'admin_volunteers' %}" class="menu-item active">
+                    <i class="fas fa-user-plus"></i>
+                    <span class="link-text">Заявки в волонтеры</span>
+                    <span class="badge" style="background: #7B61FF;">3</span>
+                </a>
+                <a href="{% url 'admin_tasks' %}" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span class="link-text">Задачи волонтерам</span>
+                </a>
+                <a href="{% url 'admin_analytics' %}" class="menu-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span class="link-text">Аналитика</span>
+                </a>
+                <div class="spacer"></div>
+                <a href="{% url 'index' %}" class="menu-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="link-text">Выйти</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content no-scroll" id="mainContent">
+
+            <header class="top-bar compact-header">
+                <div class="page-title-box">
+                    <h1>Заявки в волонтеры</h1>
+                    <p>Чат и модерация</p>
+                </div>
+                <div class="top-profile">
+                    <div class="notif-icon"><i class="far fa-bell"></i><span class="dot"></span></div>
+                    <div class="profile-info">
+                        <div class="admin-avatar">A</div>
+                        <div class="text">
+                            <h4>Admin User</h4>
+                            <p>Модератор</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="split-container">
+
+                <div class="candidates-list-panel">
+                    <div class="list-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Поиск...">
+                    </div>
+
+                    <div class="candidates-scroll-area">
+                        <div class="candidate-card active"
+                            onclick="selectCandidate(this, 'Кайрат Н.', 'Алматы, 24 года', 'Есть авто, свободен по выходным')">
+                            <div class="card-top">
+                                <div class="avatar-circle" style="background:#e0e7ff; color:#4338ca">K</div>
+                                <div class="card-info">
+                                    <h3>Кайрат Н.</h3>
+                                    <span>Алматы • Авто</span>
+                                </div>
+                                <span class="time-badge">10:30</span>
+                            </div>
+                            <div class="card-msg-preview">Здравствуйте, хочу помогать...</div>
+                        </div>
+
+                        <div class="candidate-card"
+                            onclick="selectCandidate(this, 'Мария С.', 'Астана, 19 лет', 'Студент-медик, помощь пожилым')">
+                            <div class="card-top">
+                                <div class="avatar-circle" style="background:#fce7f3; color:#db2777">М</div>
+                                <div class="card-info">
+                                    <h3>Мария С.</h3>
+                                    <span>Астана • Медик</span>
+                                </div>
+                                <span class="time-badge">Вчера</span>
+                            </div>
+                            <div class="card-msg-preview">Учусь в мед.колледже, могу...</div>
+                        </div>
+
+                        <div class="candidate-card"
+                            onclick="selectCandidate(this, 'Ерлан Б.', 'Шымкент, 28 лет', 'Строитель, ремонт')">
+                            <div class="card-top">
+                                <div class="avatar-circle" style="background:#dcfce7; color:#166534">Е</div>
+                                <div class="card-info">
+                                    <h3>Ерлан Б.</h3>
+                                    <span>Шымкент • Строитель</span>
+                                </div>
+                                <span class="time-badge">08 Окт</span>
+                            </div>
+                            <div class="card-msg-preview">Есть инструменты, готов помочь...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-main-panel">
+
+                    <div class="chat-main-header">
+                        <div class="chat-user-details">
+                            <div class="avatar-circle lg" id="currentAvatar">K</div>
+                            <div class="user-meta">
+                                <h2 id="currentName">Кайрат Н.</h2>
+                                <p id="currentInfo">Алматы, 24 года • Есть авто, свободен по выходным</p>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <button class="action-btn reject" title="Отказать"><i class="fas fa-times"></i>
+                                Отказать</button>
+                            <button class="action-btn accept" title="Принять"><i class="fas fa-check"></i>
+                                Принять</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages-area" id="messageArea">
+                        <div class="system-date">Сегодня</div>
+
+                        <div class="msg-row received">
+                            <div class="bubble">
+                                Здравствуйте! Меня зовут Кайрат. Я увидел объявление в Инстаграм.
+                                <span class="time">10:30</span>
+                            </div>
+                        </div>
+
+                        <div class="msg-row received">
+                            <div class="bubble">
+                                У меня есть своя машина (универсал), я свободен по субботам и воскресеньям. Хочу
+                                развозить продукты нуждающимся. Что для этого нужно?
+                                <span class="time">10:31</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="chat-input-area">
+                        <button class="attach-btn"><i class="fas fa-paperclip"></i></button>
+                        <input type="text" id="mainChatInput" placeholder="Напишите сообщение...">
+                        <button class="send-btn-main" onclick="sendMainMessage()"><i
+                                class="fas fa-paper-plane"></i></button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Сайдбар
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const toggleBtn = document.getElementById('toggleBtn');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('close');
+            mainContent.classList.toggle('active');
+        });
+
+        // ВЫБОР КАНДИДАТА
+        const currentName = document.getElementById('currentName');
+        const currentInfo = document.getElementById('currentInfo');
+        const currentAvatar = document.getElementById('currentAvatar');
+        const messageArea = document.getElementById('messageArea');
+
+        function selectCandidate(element, name, info, desc) {
+            // Смена активного класса
+            document.querySelectorAll('.candidate-card').forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+
+            // Обновление данных справа
+            currentName.innerText = name;
+            currentInfo.innerText = info + ' • ' + desc;
+
+            // Берем букву и цвет из карточки
+            const avatarSrc = element.querySelector('.avatar-circle');
+            currentAvatar.innerText = avatarSrc.innerText;
+            currentAvatar.style.background = avatarSrc.style.background;
+            currentAvatar.style.color = avatarSrc.style.color;
+
+            // Очистка чата (демо)
+            messageArea.innerHTML = `
+                <div class="system-date">История переписки</div>
+                <div class="msg-row received">
+                    <div class="bubble">
+                        Здравствуйте! Это автоматическое сообщение из заявки от ${name}.
+                        <span class="time">Недавно</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ОТПРАВКА СООБЩЕНИЯ
+        const chatInput = document.getElementById('mainChatInput');
+
+        function sendMainMessage() {
+            const text = chatInput.value;
+            if (text.trim() === "") return;
+
+            const msgRow = document.createElement('div');
+            msgRow.classList.add('msg-row', 'sent');
+            msgRow.innerHTML = `
+                <div class="bubble">
+                    ${text}
+                    <span class="time">Сейчас</span>
+                </div>
+            `;
+
+            messageArea.appendChild(msgRow);
+            chatInput.value = "";
+            messageArea.scrollTop = messageArea.scrollHeight;
+        }
+
+        // Enter отправляет
+        chatInput.addEventListener("keypress", function (event) {
+            if (event.key === "Enter") {
+                sendMainMessage();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

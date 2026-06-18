@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Возможности - KomektesKz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="opportunities.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div class="logo">
+            <img src="image/PFMxhxh0Vuqgu-fLjA1HQ-fotor-bg-remover-2026021025732.png" alt="Logo" class="logo-img">
+            <h2>KomektesKz</h2>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-link">Главная</a>
+            <a href="mytasks.html" class="nav-link">Мои задачи</a>
+            <a href="opportunities.html" class="nav-link active">Возможности</a>
+            <a href="myapplications.html" class="nav-link">Мои заявки</a>
+        </nav>
+
+        <div class="user-profile-header">
+            <div class="user-avatar">U</div>
+            <span class="user-name">User</span>
+            <i class="fas fa-chevron-down" style="font-size: 12px; color: #666;"></i>
+        </div>
+
+        <div class="burger-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <main class="opp-container">
+
+        <div class="search-section">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Поиск возможностей..." class="search-input">
+            </div>
+            <button class="btn-filter">Фильтр</button>
+        </div>
+
+        <div class="opp-list">
+
+            <div class="opp-card">
+                <div class="card-left">
+                    <div class="icon-box purple-bg"><i class="fas fa-paw"></i></div>
+                    <div class="card-info">
+                        <h3>Помощь в приюте для животных</h3>
+                        <p class="org-name">Местный приют животных</p>
+                        <div class="meta-row">
+                            <span>10/11/2025</span>
+                            <span>10:30</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-right">
+                    <span class="status-badge scheduled">Запланировано</span>
+                    <button class="btn-view">Посмотреть</button>
+                </div>
+            </div>
+
+            <div class="opp-card">
+                <div class="card-left">
+                    <div class="icon-box green-bg"><i class="fas fa-tree"></i></div>
+                    <div class="card-info">
+                        <h3>Уход за общественным садом</h3>
+                        <p class="org-name">Сообщество Зеленая Земля</p>
+                        <div class="meta-row">
+                            <span>12/12/2025</span>
+                            <span>11:45</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-right">
+                    <span class="status-badge scheduled">Запланировано</span>
+                    <button class="btn-view">Посмотреть</button>
+                </div>
+            </div>
+
+            <div class="opp-card">
+                <div class="card-left">
+                    <div class="icon-box orange-bg"><i class="fas fa-apple-alt"></i></div>
+                    <div class="card-info">
+                        <h3>Раздача еды в банке пищи</h3>
+                        <p class="org-name">Общественный банк еды</p>
+                        <div class="meta-row">
+                            <span>4 часа</span>
+                            <span>24/09/2025</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-right">
+                    <span class="status-badge completed">Завершено</span>
+                    <button class="btn-view">Посмотреть</button>
+                </div>
+            </div>
+
+            <div class="opp-card">
+                <div class="card-left">
+                    <div class="icon-box blue-bg"><i class="fas fa-water"></i></div>
+                    <div class="card-info">
+                        <h3>Очистка пляжа</h3>
+                        <p class="org-name">Охрана океана</p>
+                        <div class="meta-row">
+                            <span>3 часа</span>
+                            <span>28/10/2025</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-right">
+                    <span class="status-badge in-progress">В процессе</span>
+                    <button class="btn-view">Посмотреть</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

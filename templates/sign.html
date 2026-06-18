@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход и Регистрация - KomektesKz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="auth-page">
+
+    <a href="{% url 'index' %}" class="back-home"><i class="fas fa-arrow-left"></i> На главную</a>
+
+    <div class="shape shape-cube"></div>
+    <div class="shape shape-torus"></div>
+    <div class="shape shape-sphere"></div>
+
+    {% if messages %}
+    <div class="messages" style="position: absolute; top: 10px; z-index: 100; left: 50%; transform: translateX(-50%);">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" style="background: white; padding: 10px 20px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); color: #e53e3e;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="glass-container">
+        <form method="POST" action="{% url 'sign' %}" class="auth-form" id="registerForm">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="register">
+            <h2 class="form-title">Регистрация</h2>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <input type="text" name="full_name" placeholder="Полное имя" required>
+                    <input type="email" name="email" placeholder="Email адрес" required>
+                    <input type="password" name="password" placeholder="Пароль" required>
+                    <input type="password" name="password_confirm" placeholder="Повторите пароль" required>
+                </div>
+
+                <div class="action-group">
+                    <button type="submit" class="btn-black">Зарегистрироваться</button>
+
+                    <p class="switch-text">
+                        Уже есть аккаунт? <span onclick="toggleAuth()">Войти</span>
+                    </p>
+
+                    <div class="divider">Или</div>
+
+                    <button type="button" class="btn-social google">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="G">
+                        Войти через Google
+                    </button>
+                    <button type="button" class="btn-social facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        Войти через Facebook
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <form method="POST" action="{% url 'sign' %}" class="auth-form hidden" id="loginForm">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="login">
+            <h2 class="form-title">Вход</h2>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email адрес" required>
+                    <input type="password" name="password" placeholder="Пароль" required>
+                    <div class="forgot-pass">Забыли пароль?</div>
+                </div>
+
+                <div class="action-group">
+                    <button type="submit" class="btn-black">Войти</button>
+
+                    <p class="switch-text">
+                        Нет аккаунта? <span onclick="toggleAuth()">Создать</span>
+                    </p>
+
+                    <div class="divider">Или</div>
+
+                    <button type="button" class="btn-social google">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="G">
+                        Войти через Google
+                    </button>
+                    <button type="button" class="btn-social facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        Войти через Facebook
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function toggleAuth() {
+            const regForm = document.getElementById('registerForm');
+            const loginForm = document.getElementById('loginForm');
+
+            // Просто меняем классы видимости
+            if (regForm.classList.contains('hidden')) {
+                regForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            } else {
+                regForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+
+</html>

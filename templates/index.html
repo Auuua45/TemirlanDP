@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KomektesKz - Платформа волонтеров</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div class="logo">
+            <img src="{% static 'image/PFMxhxh0Vuqgu-fLjA1HQ-fotor-bg-remover-2026021025732.png' %}" alt="Logo" class="logo-img">
+            <h2>KomektesKz</h2>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="{% url 'sign' %}" class="nav-link active">Главная</a>
+            <a href="{% url 'sign' %}" class="nav-link">Мои задачи</a>
+            <a href="{% url 'sign' %}" class="nav-link">Возможности</a>
+            <a href="{% url 'sign' %}" class="nav-link">Мои заявки</a>
+        </nav>
+
+        <div class="auth-action">
+            <a href="{% url 'sign' %}" class="btn-login">Войти</a>
+        </div>
+
+        <div class="burger-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="bg-blob blue-blob"></div>
+            <div class="bg-blob orange-blob"></div>
+
+            <div class="hero-content">
+                <h1>Я РАСТУ, ПОМОГАЯ <br> НУЖДАЮЩИМСЯ.</h1>
+
+                <form class="search-bar" id="searchForm">
+                    <input type="text" placeholder="Поиск мероприятий..." required>
+                    <button type="submit">Найти</button>
+                </form>
+
+                <div class="decorative-dot"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col info-col">
+                <div class="footer-logo">
+                    <img src="{% static 'image/PFMxhxh0Vuqgu-fLjA1HQ-fotor-bg-remover-2026021025732.png' %}" alt="Logo"
+                        class="logo-img">
+                    <span>KOMEKTES<br>KZ</span>
+                </div>
+                <p class="slogan">Я РАСТУ, ПОМОГАЯ НУЖДАЮЩИМСЯ.</p>
+                <div class="contacts">
+                    <p><i class="fas fa-map-marker-alt"></i> пр. Аль-Фараби 77/7, Алматы</p>
+                    <p><i class="fas fa-phone-alt"></i> +7 (777) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@komekteskz.kz</p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Полезное</h3>
+                <ul>
+                    <li><a href="#">Бесплатная консультация</a></li>
+                    <li><a href="#">Частые вопросы (FAQ)</a></li>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col subscribe-col">
+                <h3>Подписка</h3>
+                <p>Подпишитесь, чтобы получать последние новости от нас.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Email адрес">
+                    <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                </form>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>2026 © Все права защищены KomektesKz</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+
+</html>

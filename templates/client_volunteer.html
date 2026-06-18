@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Стать волонтером - KomektesKz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="client.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="client_main.html" class="logo">
+                <img src="image/PFMxhxh0Vuqgu-fLjA1HQ.png" alt="Logo"> KomektesKz
+            </a>
+            <ul class="nav-links">
+                <li><a href="client_main.html">Главная</a></li>
+                <li><a href="client_news.html">Новости</a></li>
+                <li><a href="client_about.html">О нас</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <div class="form-title">
+            <h1>Анкета волонтера</h1>
+            <p>Заполните данные, чтобы присоединиться к команде</p>
+        </div>
+
+        <form id="volunteerForm">
+            <div class="form-group">
+                <label>Ваше ФИО</label>
+                <input type="text" id="vName" placeholder="Иванов Иван Иванович" required>
+            </div>
+
+            <div class="form-group">
+                <label>Ваш пол</label>
+                <select id="vGender">
+                    <option value="m">Мужской</option>
+                    <option value="f">Женский</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Ваш возраст (Строго 16-40 лет)</label>
+                <input type="number" id="vAge" placeholder="Полных лет" required>
+                <div class="error-msg" id="ageError">К сожалению, мы принимаем волонтеров только от 16 до 40 лет.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Город проживания</label>
+                <input type="text" id="vCity" placeholder="Алматы" required>
+            </div>
+
+            <div class="form-group">
+                <label>Телефон для связи</label>
+                <input type="tel" id="vPhone" placeholder="+7 (777) 000-00-00" required>
+            </div>
+
+            <div class="form-group">
+                <label>Почему вы хотите стать волонтером?</label>
+                <textarea rows="4" placeholder="Напишите о своих навыках..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Отправить анкету</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('volunteerForm');
+        const ageInput = document.getElementById('vAge');
+        const ageError = document.getElementById('ageError');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Останавливаем отправку
+
+            const age = parseInt(ageInput.value);
+
+            // ПРОВЕРКА ВОЗРАСТА
+            if (age < 16 || age > 40) {
+                ageInput.style.border = "1px solid red";
+                ageError.style.display = "block";
+                alert("Извините! Согласно правилам, мы принимаем волонтеров только в возрасте от 16 до 40 лет.");
+            } else {
+                ageInput.style.border = "1px solid #e2e8f0";
+                ageError.style.display = "none";
+
+                // Здесь код отправки на сервер
+                alert("Ваша анкета успешно отправлена модератору! Ожидайте ответа.");
+                form.reset();
+            }
+        });
+    </script>
+</body>
+
+</html>

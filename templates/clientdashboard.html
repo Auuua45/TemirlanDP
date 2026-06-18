@@ -1,0 +1,452 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - KomektesKz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Using the global standard styling -->
+    <link rel="stylesheet" href="{% static 'admin.css' %}">
+    <style>
+        /* Smooth transitions for tab switching */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .content-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form elements styled to match admin aesthetic */
+        .admin-form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .admin-form-group label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .admin-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #334155;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+        }
+        .admin-input:focus {
+            outline: none;
+            border-color: #7B61FF;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #7B61FF 0%, #6140FF 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(123, 97, 255, 0.2);
+        }
+
+        /* Responsive Split for Forms & Tables */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 992px) {
+            .split-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .checkbox-group {
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- Unified Sidebar Shell -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="toggle-btn" id="toggleBtn">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <img src="{% static 'image/PFMxhxh0Vuqgu-fLjA1HQ-fotor-bg-remover-2026021025732.png' %}" alt="Logo"
+                        class="logo-img">
+                    <h2 class="logo-text">KomektesKz</h2>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Меню Клиента</p>
+
+                <!-- JS Hooks on menu-items -->
+                <a href="#" class="menu-item active" onclick="showSection('newsSection', this); return false;">
+                    <i class="fas fa-newspaper"></i>
+                    <span class="link-text">Главная</span>
+                </a>
+                
+                <a href="#" class="menu-item" onclick="showSection('askHelpSection', this); return false;">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span class="link-text">Попросить помощь</span>
+                </a>
+
+                <a href="#" class="menu-item" onclick="showSection('becomeVolunteerSection', this); return false;">
+                    <i class="fas fa-user-plus"></i>
+                    <span class="link-text">Стать волонтером</span>
+                </a>
+
+                <a href="#" class="menu-item" onclick="showSection('profileSection', this); return false;">
+                    <i class="fas fa-user-circle"></i>
+                    <span class="link-text">Профиль</span>
+                </a>
+
+                <div class="spacer"></div>
+
+                <a href="{% url 'index' %}" class="menu-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="link-text">Выйти</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+
+            <!-- Universal Top Bar -->
+            <header class="top-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Поиск информации...">
+                </div>
+
+                <div class="top-profile">
+                    <div class="notif-icon">
+                        <i class="far fa-bell"></i>
+                        <span class="dot"></span>
+                    </div>
+                    <!-- Dynamic Django Profile -->
+                    <div class="profile-info">
+                        <div class="admin-avatar">{{ user.first_name|default:user.username|make_list|first|upper }}</div>
+                        <div class="text">
+                            <h4>{{ user.first_name|default:user.username }}</h4>
+                            <p>Пользователь</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+
+                <!-- MAIN NEWS SECTION (Default) -->
+                <section id="newsSection" class="content-section active">
+                    
+                    <div class="page-header">
+                        <h1>С возвращением, {{ user.first_name|default:user.username }}!</h1>
+                        <p>Посмотрите, чего достигли наши волонтеры за эту неделю.</p>
+                    </div>
+
+                    <!-- Adapted Banner Stats using admin.css stats-grid -->
+                    <div class="stats-grid" style="margin-bottom: 30px;">
+                        <div class="stat-card">
+                            <div class="stat-icon green-bg"><i class="fas fa-hands-helping"></i></div>
+                            <div class="stat-details">
+                                <h3>Помощи оказано</h3>
+                                <p class="number">120</p>
+                                <span class="trend positive">В этом месяце</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon blue-bg"><i class="fas fa-user-plus"></i></div>
+                            <div class="stat-details">
+                                <h3>Новых волонтеров</h3>
+                                <p class="number">15</p>
+                                <span class="trend positive">За неделю</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="page-header" style="margin-bottom: 20px;">
+                        <h2>Новости волонтеров</h2>
+                    </div>
+
+                    <!-- Refactored News Grid using dashboard-card variants -->
+                    <div class="split-layout">
+                        <!-- News Item 1 -->
+                        <div class="dashboard-card" style="display: flex; gap: 20px; align-items: center;">
+                            <div class="stat-icon blue-bg" style="width: 60px; height: 60px; border-radius: 12px; font-size: 24px; flex-shrink: 0;"><i class="fas fa-snowplow"></i></div>
+                            <div>
+                                <span style="font-size: 12px; color: #a0aec0; font-weight: 500;">Сегодня</span>
+                                <h3 style="margin: 5px 0; font-size: 16px; color: #334155;">Уборка снега в районе Алматы</h3>
+                                <p style="margin: 0; font-size: 13px; color: #64748b;">Волонтеры очистили дворы 10 пенсионеров.</p>
+                            </div>
+                        </div>
+
+                        <!-- News Item 2 -->
+                        <div class="dashboard-card" style="display: flex; gap: 20px; align-items: center;">
+                            <div class="stat-icon purple-bg" style="width: 60px; height: 60px; border-radius: 12px; font-size: 24px; flex-shrink: 0;"><i class="fas fa-box-open"></i></div>
+                            <div>
+                                <span style="font-size: 12px; color: #a0aec0; font-weight: 500;">Вчера</span>
+                                <h3 style="margin: 5px 0; font-size: 16px; color: #334155;">Раздача продуктов</h3>
+                                <p style="margin: 0; font-size: 13px; color: #64748b;">Собрали корзины для 50 семей.</p>
+                            </div>
+                        </div>
+
+                        <!-- News Item 3 -->
+                        <div class="dashboard-card" style="display: flex; gap: 20px; align-items: center;">
+                            <div class="stat-icon green-bg" style="width: 60px; height: 60px; border-radius: 12px; font-size: 24px; flex-shrink: 0;"><i class="fas fa-heart"></i></div>
+                            <div>
+                                <span style="font-size: 12px; color: #a0aec0; font-weight: 500;">08 Октября</span>
+                                <h3 style="margin: 5px 0; font-size: 16px; color: #334155;">Благотворительный концерт</h3>
+                                <p style="margin: 0; font-size: 13px; color: #64748b;">Собрали средства на лечение детей.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ASK HELP SECTION -->
+                <section id="askHelpSection" class="content-section">
+                    
+                    <div class="page-header">
+                        <h1>Помощь и поддержка</h1>
+                        <p>Оставьте заявку, и наши волонтеры свяжутся с вами.</p>
+                    </div>
+
+                    <div class="split-layout">
+                        
+                        <!-- Form Card (Sleek Admin Style) -->
+                        <div class="dashboard-card">
+                            <div class="card-header" style="margin-bottom: 20px;">
+                                <h3>Мне нужна помощь</h3>
+                            </div>
+                            
+                            <form method="POST" action="">
+                                {% csrf_token %}
+                                
+                                <div class="admin-form-group">
+                                    <label>Категория</label>
+                                    <select class="admin-input" name="category" required>
+                                        <option value="Food">Продукты питания</option>
+                                        <option value="Medicine">Лекарства</option>
+                                        <option value="Cleaning">Уборка снега / двора</option>
+                                        <option value="Financial">Финансовая помощь</option>
+                                        <option value="Other">Другое</option>
+                                    </select>
+                                </div>
+                                <div class="admin-form-group">
+                                    <label>Адрес</label>
+                                    <input type="text" class="admin-input" name="address" value="г. Алматы, ул. Абая 10, кв 5" required>
+                                </div>
+                                <div class="admin-form-group">
+                                    <label>Описание ситуации</label>
+                                    <textarea class="admin-input" rows="4" name="description" placeholder="Напишите, что случилось и что именно нужно..." required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">Отправить заявку</button>
+                            </form>
+                        </div>
+
+                        <!-- My Requests History (Admin Mini-Table Style) -->
+                        <div class="dashboard-card table-card">
+                            <div class="card-header">
+                                <h3>Мои заявки</h3>
+                            </div>
+
+                            <table class="mini-table">
+                                <thead>
+                                    <tr>
+                                        <th>Категория</th>
+                                        <th>Дата создания</th>
+                                        <th>Статус</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for req in help_requests %}
+                                    <tr>
+                                        <td style="font-weight: 500; color: #334155;">{{ req.get_category_display|default:req.category }}</td>
+                                        <td style="color: #64748b; font-size: 13px;">{{ req.created_at|date:"d M Y" }}</td>
+                                        <td>
+                                            {% if req.status == 'Pending' %}
+                                                <span class="status-tag pending">Ожидает</span>
+                                            {% elif req.status == 'Completed' %}
+                                                <span class="status-tag success">Выполнено</span>
+                                            {% else %}
+                                                <span class="status-tag process">{{ req.status }}</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="3" style="text-align: center; color: #a0aec0; padding: 20px;">У вас пока нет заявок.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- BECOME VOLUNTEER SECTION -->
+                <section id="becomeVolunteerSection" class="content-section">
+                    
+                    <div class="dashboard-card" style="background: linear-gradient(135deg, #7B61FF 0%, #6140FF 100%); color: white; display: flex; justify-content: space-between; align-items: center; padding: 40px; margin-bottom: 24px;">
+                        <div>
+                            <h2 style="color: white; margin-bottom: 10px; font-size: 24px;">Хотите стать частью команды?</h2>
+                            <p style="opacity: 0.9; margin: 0;">Помогая другим, мы делаем мир лучше. Заполните анкету.</p>
+                        </div>
+                        <i class="fas fa-hands-helping" style="font-size: 60px; opacity: 0.2;"></i>
+                    </div>
+
+                    <div class="dashboard-card" style="max-width: 800px; margin: 0 auto;">
+                        <div class="card-header" style="margin-bottom: 20px;">
+                            <h3>Анкета волонтера</h3>
+                        </div>
+                        <form>
+                            <div class="split-layout" style="margin-bottom: 20px;">
+                                <div class="admin-form-group" style="margin-bottom: 0;">
+                                    <label>Ваши навыки</label>
+                                    <input type="text" class="admin-input" placeholder="Вождение, медицина, ремонт...">
+                                </div>
+                                <div class="admin-form-group" style="margin-bottom: 0;">
+                                    <label>Город</label>
+                                    <input type="text" class="admin-input" value="Алматы">
+                                </div>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Почему вы хотите стать волонтером?</label>
+                                <textarea class="admin-input" rows="3" placeholder="Расскажите о себе..."></textarea>
+                            </div>
+                            <div class="admin-form-group checkbox-group">
+                                <input type="checkbox" id="car">
+                                <label for="car">У меня есть личный автомобиль</label>
+                            </div>
+                            <button type="button" class="btn-primary" style="margin-top: 10px;">Отправить анкету</button>
+                        </form>
+                    </div>
+
+                </section>
+
+
+                <!-- PROFILE SECTION -->
+                <section id="profileSection" class="content-section">
+                    <div class="dashboard-card" style="max-width: 600px; margin: 0 auto; text-align: center; padding: 40px;">
+                        <div class="admin-avatar" style="width: 80px; height: 80px; font-size: 32px; margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center;">
+                            {{ user.first_name|default:user.username|make_list|first|upper }}
+                        </div>
+                        <h2 style="margin-bottom: 5px; color: #1e293b;">{{ user.first_name|default:user.username }}</h2>
+                        <p style="color: #64748b; margin-bottom: 20px;"><i class="fas fa-map-marker-alt"></i> Алматы, Казахстан</p>
+
+                        <div style="background: #f8fafc; border-radius: 12px; padding: 20px; text-align: left; margin-bottom: 30px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+                                <span style="color: #64748b; font-size: 14px;">Телефон</span>
+                                <span style="font-weight: 500; color: #334155;">+7 (777) 123 45 67</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+                                <span style="color: #64748b; font-size: 14px;">Email</span>
+                                <span style="font-weight: 500; color: #334155;">{{ user.email }}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: #64748b; font-size: 14px;">Статус</span>
+                                <span class="status-tag process">Пользователь</span>
+                            </div>
+                        </div>
+
+                        <a href="{% url 'index' %}" class="btn-primary" style="background: #ef4444; width: auto; display: inline-block;">Выйти из аккаунта</a>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- JS Logic specific to this layout -->
+    <script>
+        // Sidebar Toggle
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const icon = toggleBtn.querySelector('i');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('close');
+            mainContent.classList.toggle('active');
+
+            if (sidebar.classList.contains('close')) {
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-chevron-right');
+            } else {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-left');
+            }
+        });
+
+        // Tab Switching Logic hooks to sidebar menu items
+        function showSection(sectionId, element) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Remove active style from all sidebar items
+            const menuItems = document.querySelectorAll('.sidebar-menu .menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+
+            // Add active style to clicked item
+            if (element) {
+                element.classList.add('active');
+            }
+        }
+    </script>
+</body>
+
+</html>

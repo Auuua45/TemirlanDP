@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитика - KomektesKz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'admin.css' %}">
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="toggle-btn" id="toggleBtn">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <img src="{% static 'image/PFMxhxh0Vuqgu-fLjA1HQ-fotor-bg-remover-2026021025732.png' %}" alt="Logo"
+                        class="logo-img">
+                    <h2 class="logo-text">KomektesKz</h2>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Меню</p>
+                <a href="{% url 'admin_dashboard' %}" class="menu-item">
+                    <i class="fas fa-th-large"></i>
+                    <span class="link-text">Главная</span>
+                </a>
+                <a href="{% url 'admin_clients' %}" class="menu-item">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="link-text">Заявки клиентов</span>
+                    <span class="badge">2</span>
+                </a>
+                <a href="{% url 'admin_volunteers' %}" class="menu-item">
+                    <i class="fas fa-user-plus"></i>
+                    <span class="link-text">Заявки в волонтеры</span>
+                    <span class="badge" style="background: #7B61FF;">3</span>
+                </a>
+                <a href="{% url 'admin_tasks' %}" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span class="link-text">Задачи волонтерам</span>
+                </a>
+                <a href="{% url 'admin_analytics' %}" class="menu-item active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span class="link-text">Аналитика</span>
+                </a>
+                <div class="spacer"></div>
+                <a href="{% url 'index' %}" class="menu-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="link-text">Выйти</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+
+            <header class="top-bar compact-header">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Поиск данных...">
+                </div>
+                <div class="top-profile">
+                    <div class="notif-icon">
+                        <i class="far fa-bell"></i>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="profile-info">
+                        <div class="admin-avatar">A</div>
+                        <div class="text">
+                            <h4>Admin User</h4>
+                            <p>Модератор</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <h1>Аналитика платформы</h1>
+                    <p>Статистика сборов и активности пользователей</p>
+                </div>
+
+                <div class="analytics-grid-top">
+
+                    <div class="dashboard-card chart-box">
+                        <div class="card-header-clean">
+                            <div>
+                                <h3>Сбор средств</h3>
+                                <div class="big-number">3,850,000 ₸</div>
+                                <div class="trend positive"><i class="fas fa-arrow-up"></i> +12.5%</div>
+                            </div>
+                            <div class="chart-period">Неделя</div>
+                        </div>
+                        <div class="bar-chart-container">
+                            <div class="simple-bar" style="height: 40%"><span>Пн</span></div>
+                            <div class="simple-bar" style="height: 60%"><span>Вт</span></div>
+                            <div class="simple-bar" style="height: 45%"><span>Ср</span></div>
+                            <div class="simple-bar" style="height: 75%"><span>Чт</span></div>
+                            <div class="simple-bar" style="height: 55%"><span>Пт</span></div>
+                            <div class="simple-bar" style="height: 35%"><span>Сб</span></div>
+                            <div class="simple-bar active" style="height: 90%"><span>Вс</span></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card chart-box">
+                        <div class="card-header-clean">
+                            <div>
+                                <h3>Посещаемость</h3>
+                                <div class="big-number">12,540</div>
+                                <div class="trend positive"><i class="fas fa-arrow-up"></i> +5.2%</div>
+                            </div>
+                            <div class="chart-period">Неделя</div>
+                        </div>
+                        <div class="line-chart-container">
+                            <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                                <path d="M0,80 C50,90 80,40 120,50 S180,80 220,40 S270,10 300,30" fill="none"
+                                    stroke="#7B61FF" stroke-width="3" />
+                                <path d="M0,90 C40,95 90,60 130,70 S190,90 230,60 S280,40 300,50" fill="none"
+                                    stroke="#FCD34D" stroke-width="2" stroke-dasharray="5,5" />
+                                <circle cx="220" cy="40" r="4" fill="white" stroke="#7B61FF" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-grid-bottom">
+
+                    <div class="dashboard-card chart-box">
+                        <h3>Источники</h3>
+                        <div class="traffic-list">
+                            <div class="traffic-item">
+                                <div class="t-label"><span>Google</span> <span>48%</span></div>
+                                <div class="progress-bar">
+                                    <div class="fill purple" style="width: 48%"></div>
+                                </div>
+                            </div>
+                            <div class="traffic-item">
+                                <div class="t-label"><span>Соцсети</span> <span>30%</span></div>
+                                <div class="progress-bar">
+                                    <div class="fill yellow" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            <div class="traffic-item">
+                                <div class="t-label"><span>Прямые</span> <span>22%</span></div>
+                                <div class="progress-bar">
+                                    <div class="fill blue" style="width: 22%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card chart-box">
+                        <div class="card-header-clean">
+                            <h3>Пользователи</h3>
+                            <i class="fas fa-ellipsis-h" style="color:#ccc"></i>
+                        </div>
+                        <div class="big-number small">1,256</div>
+                        <div class="line-chart-container">
+                            <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#7B61FF;stop-opacity:0.3" />
+                                        <stop offset="100%" style="stop-color:#7B61FF;stop-opacity:0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,70 C50,80 100,20 150,50 S250,80 300,10 V100 H0 Z" fill="url(#grad1)" />
+                                <path d="M0,70 C50,80 100,20 150,50 S250,80 300,10" fill="none" stroke="#7B61FF"
+                                    stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card chart-box">
+                        <div class="card-header-clean">
+                            <h3>Аудитория</h3>
+                            <i class="fas fa-ellipsis-h" style="color:#ccc"></i>
+                        </div>
+                        <div class="donut-wrapper">
+                            <div class="donut-chart"></div>
+                            <div class="donut-center"></div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="legend-item"><span class="dot p"></span> Жен. 50%</div>
+                            <div class="legend-item"><span class="dot y"></span> Муж. 35%</div>
+                            <div class="legend-item"><span class="dot b"></span> Др. 15%</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const icon = toggleBtn.querySelector('i');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('close');
+            mainContent.classList.toggle('active');
+            if (sidebar.classList.contains('close')) {
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-chevron-right');
+            } else {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-left');
+            }
+        });
+    </script>
+</body>
+
+</html>

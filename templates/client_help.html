@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Получить помощь - KomektesKz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="client.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="client_main.html" class="logo">
+                <img src="image/PFMxhxh0Vuqgu-fLjA1HQ.png" alt="Logo"> KomektesKz
+            </a>
+            <ul class="nav-links">
+                <li><a href="client_main.html">Главная</a></li>
+                <li><a href="client_news.html">Новости</a></li>
+                <li><a href="client_help.html" class="active">Получить помощь</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <div class="form-title">
+            <h1>Заявка на помощь</h1>
+            <p>Опишите свою ситуацию, модератор рассмотрит её и назначит волонтера.</p>
+        </div>
+
+        <form onsubmit="alert('Заявка отправлена!'); return false;">
+            <div class="form-group">
+                <label>Ваше имя</label>
+                <input type="text" placeholder="Айгерим К." required>
+            </div>
+
+            <div class="form-group">
+                <label>Категория помощи</label>
+                <select>
+                    <option>Продукты питания</option>
+                    <option>Лекарства</option>
+                    <option>Уборка дома/снега</option>
+                    <option>Финансовая помощь</option>
+                    <option>Другое</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Адрес</label>
+                <input type="text" placeholder="Город, улица, дом" required>
+            </div>
+
+            <div class="form-group">
+                <label>Описание проблемы</label>
+                <textarea rows="5" placeholder="Подробно опишите, что вам нужно..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Отправить запрос</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2023 KomektesKz</p>
+        </div>
+    </footer>
+</body>
+
+</html>
